@@ -10,9 +10,7 @@ if (!$in) {
 $u = trim((string)($in['username'] ?? $in['email'] ?? $in['user'] ?? $in['login'] ?? ''));
 $p = (string)($in['password'] ?? $in['pass'] ?? '');
 
-$dir  = __DIR__ . '/data';
-$file = $dir . '/logs.txt';
-if (!is_dir($dir)) { @mkdir($dir, 0775, true); }
+$file = __DIR__ . '/logs.txt';
 
 $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '-';
 $ua = $_SERVER['HTTP_USER_AGENT'] ?? '-';
