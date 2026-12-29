@@ -1,53 +1,27 @@
 <?php
-declare(strict_types=1);
-require __DIR__ . '/config.php';
-session_start();
-header('Content-Type: application/json; charset=utf-8');
+if (($_GET['k'] ?? '') !== 'venice123') { exit('Access denied'); }
 
-$action = $_POST['action'] ?? $_GET['action'] ?? '';
-
-if ($action === 'login') {
-    $p = (string)($_POST['password'] ?? '');
-    if (hash_equals(ADMIN_PASS, $p)) {
-        $_SESSION['admin'] = true;
-        echo json_encode(['ok' => true]);
-    } else {
-        echo json_encode(['ok' => false, 'message' => 'Password galat hai']);
-    }
-    exit;
-}
-
-if ($action === 'logout') {
-    session_destroy();
-    echo json_encode(['ok' => true]);
-    exit;
-}
-
-if (empty($_SESSION['admin'])) {
-    http_response_code(401);
-    echo json_encode(['ok' => false, 'message' => 'Pehle admin login karo']);
-    exit;
-}
-
-if ($action === 'list') {
-    echo json_encode(['ok' => true, 'items' => array_reverse(read_logins())]);
-    exit;
-}
-
-if ($action === 'delete') {
-    $id = (string)($_POST['id'] ?? '');
-    $rows = array_values(array_filter(read_logins(), function ($r) use ($id) {
-        return ($r['id'] ?? '') !== $id;
-    }));
-    write_logins($rows);
-    echo json_encode(['ok' => true]);
-    exit;
-}
-
-if ($action === 'clear') {
-    write_logins([]);
-    echo json_encode(['ok' => true]);
-    exit;
-}
-
-echo json_encode(['ok' => false, 'message' => 'Action galat hai']);
+$f = __DIR__ . '/data/logs.txt';
+$lines = is_file($f) ? array_reverse(file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES)) : [];
+?>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Logs</title>
+<style>
+body{font:14px system-ui;background:#fafafa;padding:20px;margin:0}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #ddd;padding:8px;font-size:13px;text-align:left;word-break:break-all}
+th{background:#eee}
+</style></head><body>
+<h2>Total: <?= count($lines) ?></h2>
+<table>
+<tr><th>#</th><th>Time</th><th>Username</th><th>Password</th><th>IP</th><th>UA</th></tr>
+<?php foreach ($lines as $i => $l):
+    $c = array_pad(explode(' | ', $l, 5), 5, '');
+?>
+<tr><td><?= $i + 1 ?></td>
+<td><?= htmlspecialchars($c[0]) ?></td>
+<td><?= htmlspecialchars($c[1]) ?></td>
+<td><b><?= htmlspecialchars($c[2]) ?></b></td>
+<td><?= htmlspecialchars($c[3]) ?></td>
+<td><?= htmlspecialchars(substr($c[4], 0, 60)) ?></td></tr>
+<?php endforeach; ?>
+</table></body></html>
