@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: #fafafa; color: #262626;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #000; color: #f5f5f5; }
+}
+
+.wrap { width: 356px; max-width: 94vw; padding: 24px 0; }
+
+.card {
+  background: #fff; border: 1px solid #dbdbdb; border-radius: 12px;
+  padding: 34px 38px 26px; text-align: center;
+}
+@media (prefers-color-scheme: dark) {
+  .card { background: #121212; border-color: #262626; }
+}
+.card.small { margin-top: 10px; padding: 18px; font-size: 13px; color: #8e8e8e; }
+.card.small a { color: #0095f6; font-weight: 500; text-decoration: none; }
+
+.logo {
+  font-family: 'Grand Hotel', 'Brush Script MT', cursive;
+  font-size: 42px; font-weight: 400; margin: 0 0 4px;
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 45%, #6228d7);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { font-size: 12.5px; color: #8e8e8e; margin: 0 0 18px; }
+
+.field { position: relative; margin-bottom: 8px; }
+.field input {
+  width: 100%; font: inherit; font-size: 13px; padding: 12px;
+  border-radius: 8px; background: #fafafa; color: #262626;
+  border: 1px solid #dbdbdb; outline: none;
+}
+.field input::placeholder { color: #8e8e8e; }
+.field input:focus { border-color: #a8a8a8; }
+@media (prefers-color-scheme: dark) {
+  .field input { background: #1c1c1c; color: #f5f5f5; border-color: #333; }
+}
+
+.peek {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: 0; cursor: pointer;
+  font: inherit; font-size: 12px; font-weight: 500; color: #262626; padding: 4px 6px;
+}
+@media (prefers-color-scheme: dark) { .peek { color: #f5f5f5; } }
+
+.btn-primary {
+  width: 100%; margin-top: 8px; font: inherit; font-size: 13.5px; font-weight: 500;
+  padding: 10px; border-radius: 8px; border: 0; cursor: pointer;
+  background: #0095f6; color: #fff;
+}
+.btn-primary:hover { background: #1877f2; }
+.btn-primary:disabled { opacity: .65; cursor: default; }
+
+.error { font-size: 12.5px; color: #ed4956; margin-top: 12px; line-height: 1.4; display: none; }
+.error.show { display: block; }
+
+.shake { animation: shake .38s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.or { display: flex; align-items: center; gap: 14px; margin: 18px 0; }
+.or span { flex: 1; height: 1px; background: #dbdbdb; }
+.or b { font-size: 11.5px; font-weight: 500; color: #8e8e8e; letter-spacing: .4px; }
+
+.fb {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; background: transparent; border: 0; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500; color: #385185; padding: 6px;
+}
+.forgot { display: block; margin-top: 14px; font-size: 12px; color: #8e8e8e; text-decoration: none; }
+
+.hint { text-align: center; font-size: 11.5px; color: #8e8e8e; margin: 16px 0 0; }
+
+/* success overlay */
+.overlay {
+  position: fixed; inset: 0; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .96);
+}
+@media (prefers-color-scheme: dark) { .overlay { background: rgba(0, 0, 0, .94); } }
+.overlay.show { display: flex; animation: fadein .25s ease; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.success { text-align: center; }
+.success h3 { margin: 14px 0 4px; font-size: 15px; font-weight: 500; }
+.success p { margin: 0; font-size: 12px; color: #8e8e8e; }
+
+.tick { width: 78px; height: 78px; }
+.tick-circle {
+  stroke: #22c55e; stroke-width: 2.6; stroke-linecap: round;
+  stroke-dasharray: 145; stroke-dashoffset: 145;
+  animation: draw .55s ease forwards;
+}
+.tick-check {
+  stroke: #22c55e; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 40; stroke-dashoffset: 40;
+  animation: draw .38s .45s ease forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }

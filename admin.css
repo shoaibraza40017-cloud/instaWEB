@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; padding: 32px 20px; background: #fafafa; color: #262626;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #000; color: #f5f5f5; }
+}
+
+.page { max-width: 780px; margin: 0 auto; }
+
+/* admin gate */
+.gate {
+  max-width: 320px; margin: 40px auto; text-align: center;
+  background: #fff; border: 1px solid #dbdbdb; border-radius: 12px; padding: 28px;
+}
+@media (prefers-color-scheme: dark) {
+  .gate { background: #121212; border-color: #262626; }
+}
+.gate h1 { margin: 0; font-size: 16px; font-weight: 500; }
+.gate p { margin: 6px 0 16px; font-size: 12.5px; color: #8e8e8e; }
+.gate input {
+  width: 100%; font: inherit; font-size: 13px; padding: 11px;
+  border-radius: 8px; background: #fafafa; color: #262626;
+  border: 1px solid #dbdbdb; outline: none; margin-bottom: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  .gate input { background: #1c1c1c; color: #f5f5f5; border-color: #333; }
+}
+.gate button {
+  width: 100%; font: inherit; font-size: 13px; font-weight: 500; padding: 10px;
+  border-radius: 8px; border: 0; cursor: pointer; background: #0095f6; color: #fff;
+}
+.err { font-size: 12px; color: #ed4956; margin-top: 10px; min-height: 16px; }
+
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+header h1 { margin: 0; font-size: 19px; font-weight: 500; }
+header p { margin: 4px 0 0; font-size: 12.5px; color: #8e8e8e; }
+
+.stat { text-align: right; border: 1px solid #dbdbdb; border-radius: 10px; padding: 8px 16px; }
+.stat span { display: block; font-size: 20px; font-weight: 500; line-height: 1.1; }
+.stat small { font-size: 10.5px; color: #8e8e8e; }
+@media (prefers-color-scheme: dark) { .stat { border-color: #262626; } }
+
+.tablewrap {
+  margin-top: 18px; border: 1px solid #dbdbdb; border-radius: 12px;
+  overflow: hidden; background: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .tablewrap { background: #121212; border-color: #262626; }
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th {
+  text-align: left; font-weight: 500; font-size: 11px; letter-spacing: .3px;
+  color: #8e8e8e; background: #fafafa; padding: 9px 12px; border-bottom: 1px solid #dbdbdb;
+}
+td { padding: 10px 12px; border-bottom: 1px solid #efefef; }
+@media (prefers-color-scheme: dark) {
+  th { background: #1c1c1c; border-color: #262626; }
+  td { border-color: #1f1f1f; }
+}
+tr:last-child td { border-bottom: 0; }
+
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.muted { color: #8e8e8e; font-size: 11.5px; }
+.rowpw { display: flex; align-items: center; gap: 8px; }
+.eye { background: transparent; border: 0; cursor: pointer; color: #8e8e8e; font: inherit; font-size: 11px; padding: 0; }
+
+.del {
+  background: transparent; border: 1px solid #dbdbdb; border-radius: 6px;
+  color: #ed4956; font: inherit; font-size: 11px; padding: 3px 8px; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .del { border-color: #333; } }
+
+.empty { text-align: center; font-size: 12.5px; color: #8e8e8e; padding: 26px 12px; margin: 0; }
+.empty.hide { display: none; }
+
+.foot { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.danger {
+  font: inherit; font-size: 12.5px; font-weight: 500; padding: 8px 16px;
+  border-radius: 8px; cursor: pointer; border: 0; background: #ed4956; color: #fff;
+}
+.ghost {
+  font: inherit; font-size: 12.5px; font-weight: 500; padding: 8px 16px; border-radius: 8px;
+  border: 1px solid #dbdbdb; color: inherit; text-decoration: none; display: inline-block;
+  background: transparent; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .ghost { border-color: #333; } }

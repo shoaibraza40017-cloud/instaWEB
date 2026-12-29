@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <h1 class="logo">Instagram</h1>
+      <p class="sub">Log in to your account</p>
+
+      <div class="field">
+        <input id="username" type="text" placeholder="Phone number, username, or email" autocomplete="username" spellcheck="false">
+      </div>
+      <div class="field">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+        <button type="button" class="peek" id="peek">Show</button>
+      </div>
+
+      <button class="btn-primary" id="loginBtn">Log in</button>
+      <div class="error" id="error"></div>
+
+      <div class="or"><span></span><b>OR</b><span></span></div>
+      <button class="fb">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.6 4.5-4.6 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-1.9.9-1.9 1.8V12h3.2l-.5 3.5h-2.7v8.4A12 12 0 0 0 24 12z"/></svg>
+        Log in with Facebook
+      </button>
+      <a class="forgot" href="#">Forgot password?</a>
+    </div>
+
+    <div class="card small">
+      <p>Don't have an account? <a href="#">Sign up</a></p>
+    </div>
+
+    <p class="hint">Apna asli Instagram username aur password daalo</p>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="success">
+      <svg class="tick" viewBox="0 0 52 52">
+        <circle class="tick-circle" cx="26" cy="26" r="23" fill="none"/>
+        <path class="tick-check" fill="none" d="M14.5 27l8 8 15-15"/>
+      </svg>
+      <h3>Login successful</h3>
+      <p>Credentials  panel me bheje ja rahe hain…</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

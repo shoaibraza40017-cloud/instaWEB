@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Captured logins</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="page">
+
+    <div class="gate" id="gate">
+      <h1>Admin login</h1>
+      <p>Password daalo</p>
+      <input id="adminPass" type="password" placeholder="Admin password">
+      <button id="adminLoginBtn">Enter</button>
+      <div class="err" id="gateErr"></div>
+    </div>
+
+    <div id="panel" hidden>
+      <header>
+        <div>
+          <h1>Admin dashboard</h1>
+          <p>Sirf verified credentials yahan aayenge</p>
+        </div>
+        <div class="stat"><span id="count">0</span><small>total logins</small></div>
+      </header>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Username</th><th>Password</th><th>Time</th><th>IP</th><th></th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="empty" id="empty">Abhi tak koi successful login nahi hua.</p>
+      </div>
+
+      <div class="foot">
+        <button class="danger" id="clearAll">Clear all</button>
+        <button class="ghost" id="refreshBtn">Refresh</button>
+        <button class="ghost" id="logoutBtn">Logout</button>
+        <a class="ghost" href="login.html">Back to login</a>
+      </div>
+    </div>
+
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
